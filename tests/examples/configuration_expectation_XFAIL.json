@@ -1,0 +1,43 @@
+{
+    "@context": {
+        "kb": "http://example.org/kb/",
+        "configuration": "https://ontology.unifiedcyberontology.org/uco/configuration/"
+    },
+    "@graph": [
+        {
+            "@id": "kb:configurationbaseline-bbce953f-225c-5c3f-b2d5-371a08a54548",
+            "@type": "configuration:ConfigurationBaseline",
+            "configuration:expectation": [
+                {
+                    "@id": "kb:configurationexpectation-dca27b3e-6f54-5652-83bd-90a042b5c642"
+                },
+                {
+                    "@id": "kb:configurationexpectation-99c18d27-b0e3-5d6c-9bc9-9b78fc64f265"
+                },
+                {
+                    "@id": "kb:configurationexpectation-3b7d250b-8d49-586f-aed8-38ee31415a56"
+                }
+            ]
+        },
+        {
+            "@id": "kb:configurationexpectation-dca27b3e-6f54-5652-83bd-90a042b5c642",
+            "@type": "configuration:ConfigurationExpectation",
+            "configuration:itemName": "permitrootlogin",
+            "configuration:comparisonOperator": "equals"
+        },
+        {
+            "@id": "kb:configurationexpectation-99c18d27-b0e3-5d6c-9bc9-9b78fc64f265",
+            "@type": "configuration:ConfigurationExpectation",
+            "configuration:itemName": "banner",
+            "configuration:comparisonOperator": "present",
+            "configuration:expectedValue": "x"
+        },
+        {
+            "@id": "kb:configurationexpectation-3b7d250b-8d49-586f-aed8-38ee31415a56",
+            "@type": "configuration:ConfigurationExpectation",
+            "configuration:itemName": "maxauthtries",
+            "configuration:comparisonOperator": "atmost",
+            "configuration:expectedValue": "4"
+        }
+    ]
+}

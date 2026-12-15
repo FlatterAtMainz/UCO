@@ -1,0 +1,65 @@
+@prefix configuration: <https://ontology.unifiedcyberontology.org/uco/configuration/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[]
+	a sh:ValidationReport ;
+	sh:conforms "false"^^xsd:boolean ;
+	sh:result
+		[
+			a sh:ValidationResult ;
+			sh:focusNode <http://example.org/kb/configurationexpectation-3b7d250b-8d49-586f-aed8-38ee31415a56> ;
+			sh:resultMessage 'Node kb:configurationexpectation-3b7d250b-8d49-586f-aed8-38ee31415a56 must conform to exactly one shape in [ sh:property [ sh:in ( Literal("absent") Literal("present") ) ; sh:path configuration:comparisonOperator ], [ sh:maxCount Literal("0", datatype=xsd:integer) ; sh:path configuration:expectedValue ] ] , [ sh:property [ sh:in ( Literal("atLeast") Literal("atMost") Literal("equals") Literal("notEquals") ) ; sh:path configuration:comparisonOperator ], [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path configuration:expectedValue ] ]' ;
+			sh:resultSeverity sh:Violation ;
+			sh:sourceConstraintComponent sh:XoneConstraintComponent ;
+			sh:sourceShape configuration:ConfigurationExpectation ;
+			sh:value <http://example.org/kb/configurationexpectation-3b7d250b-8d49-586f-aed8-38ee31415a56> ;
+		] ,
+		[
+			a sh:ValidationResult ;
+			sh:focusNode <http://example.org/kb/configurationexpectation-3b7d250b-8d49-586f-aed8-38ee31415a56> ;
+			sh:resultMessage "Value Literal(\"atmost\") not in list ['Literal(\"present\")', 'Literal(\"equals\")', 'Literal(\"atMost\")', 'Literal(\"absent\")', 'Literal(\"atLeast\")', 'Literal(\"notEquals\")']" ;
+			sh:resultPath configuration:comparisonOperator ;
+			sh:resultSeverity sh:Violation ;
+			sh:sourceConstraintComponent sh:InConstraintComponent ;
+			sh:sourceShape [
+				sh:datatype xsd:string ;
+				sh:in (
+					"absent"
+					"atLeast"
+					"atMost"
+					"equals"
+					"notEquals"
+					"present"
+				) ;
+				sh:maxCount "1"^^xsd:integer ;
+				sh:minCount "1"^^xsd:integer ;
+				sh:nodeKind sh:Literal ;
+				sh:path configuration:comparisonOperator ;
+			] ;
+			sh:value "atmost" ;
+		] ,
+		[
+			a sh:ValidationResult ;
+			sh:focusNode <http://example.org/kb/configurationexpectation-99c18d27-b0e3-5d6c-9bc9-9b78fc64f265> ;
+			sh:resultMessage 'Node kb:configurationexpectation-99c18d27-b0e3-5d6c-9bc9-9b78fc64f265 must conform to exactly one shape in [ sh:property [ sh:in ( Literal("absent") Literal("present") ) ; sh:path configuration:comparisonOperator ], [ sh:maxCount Literal("0", datatype=xsd:integer) ; sh:path configuration:expectedValue ] ] , [ sh:property [ sh:in ( Literal("atLeast") Literal("atMost") Literal("equals") Literal("notEquals") ) ; sh:path configuration:comparisonOperator ], [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path configuration:expectedValue ] ]' ;
+			sh:resultSeverity sh:Violation ;
+			sh:sourceConstraintComponent sh:XoneConstraintComponent ;
+			sh:sourceShape configuration:ConfigurationExpectation ;
+			sh:value <http://example.org/kb/configurationexpectation-99c18d27-b0e3-5d6c-9bc9-9b78fc64f265> ;
+		] ,
+		[
+			a sh:ValidationResult ;
+			sh:focusNode <http://example.org/kb/configurationexpectation-dca27b3e-6f54-5652-83bd-90a042b5c642> ;
+			sh:resultMessage 'Node kb:configurationexpectation-dca27b3e-6f54-5652-83bd-90a042b5c642 must conform to exactly one shape in [ sh:property [ sh:in ( Literal("absent") Literal("present") ) ; sh:path configuration:comparisonOperator ], [ sh:maxCount Literal("0", datatype=xsd:integer) ; sh:path configuration:expectedValue ] ] , [ sh:property [ sh:in ( Literal("atLeast") Literal("atMost") Literal("equals") Literal("notEquals") ) ; sh:path configuration:comparisonOperator ], [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path configuration:expectedValue ] ]' ;
+			sh:resultSeverity sh:Violation ;
+			sh:sourceConstraintComponent sh:XoneConstraintComponent ;
+			sh:sourceShape configuration:ConfigurationExpectation ;
+			sh:value <http://example.org/kb/configurationexpectation-dca27b3e-6f54-5652-83bd-90a042b5c642> ;
+		]
+		;
+	.
+

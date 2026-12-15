@@ -48,6 +48,30 @@ configuration:Configuration
 	sh:targetClass configuration:Configuration ;
 	.
 
+configuration:ConfigurationBaseline
+	a
+		owl:Class ,
+		sh:NodeShape
+		;
+	rdfs:subClassOf core:UcoObject ;
+	rdfs:label "ConfigurationBaseline"@en ;
+	rdfs:comment "A configuration baseline is a grouping of expected configuration settings for one or more cyber objects."@en ;
+	sh:property
+		[
+			sh:class configuration:ConfigurationExpectation ;
+			sh:minCount "1"^^xsd:integer ;
+			sh:nodeKind sh:BlankNodeOrIRI ;
+			sh:path configuration:expectation ;
+		] ,
+		[
+			sh:class core:UcoObject ;
+			sh:nodeKind sh:BlankNodeOrIRI ;
+			sh:path configuration:appliesTo ;
+		]
+		;
+	sh:targetClass configuration:ConfigurationBaseline ;
+	.
+
 configuration:ConfigurationEntry
 	a
 		owl:Class ,
@@ -115,6 +139,81 @@ configuration:ConfigurationEntry
 	) ;
 	.
 
+configuration:ConfigurationExpectation
+	a
+		owl:Class ,
+		sh:NodeShape
+		;
+	rdfs:subClassOf core:UcoInherentCharacterizationThing ;
+	rdfs:label "ConfigurationExpectation"@en ;
+	rdfs:comment "A configuration expectation is the expected state of one configuration setting, identified by its item name."@en ;
+	sh:property
+		[
+			sh:datatype xsd:string ;
+			sh:in (
+				"absent"
+				"atLeast"
+				"atMost"
+				"equals"
+				"notEquals"
+				"present"
+			) ;
+			sh:maxCount "1"^^xsd:integer ;
+			sh:minCount "1"^^xsd:integer ;
+			sh:nodeKind sh:Literal ;
+			sh:path configuration:comparisonOperator ;
+		] ,
+		[
+			sh:datatype xsd:string ;
+			sh:maxCount "1"^^xsd:integer ;
+			sh:minCount "1"^^xsd:integer ;
+			sh:nodeKind sh:Literal ;
+			sh:path configuration:itemName ;
+		] ,
+		[
+			sh:datatype xsd:string ;
+			sh:maxCount "1"^^xsd:integer ;
+			sh:nodeKind sh:Literal ;
+			sh:path configuration:expectedValue ;
+		]
+		;
+	sh:targetClass configuration:ConfigurationExpectation ;
+	sh:xone (
+		[
+			sh:property
+				[
+					sh:in (
+						"absent"
+						"present"
+					) ;
+					sh:path configuration:comparisonOperator ;
+				] ,
+				[
+					sh:maxCount "0"^^xsd:integer ;
+					sh:path configuration:expectedValue ;
+				]
+				;
+		]
+		[
+			sh:property
+				[
+					sh:in (
+						"atLeast"
+						"atMost"
+						"equals"
+						"notEquals"
+					) ;
+					sh:path configuration:comparisonOperator ;
+				] ,
+				[
+					sh:minCount "1"^^xsd:integer ;
+					sh:path configuration:expectedValue ;
+				]
+				;
+		]
+	) ;
+	.
+
 configuration:Dependency
 	a
 		owl:Class ,
@@ -138,6 +237,20 @@ configuration:Dependency
 		]
 		;
 	sh:targetClass configuration:Dependency ;
+	.
+
+configuration:appliesTo
+	a owl:ObjectProperty ;
+	rdfs:label "appliesTo"@en ;
+	rdfs:comment "A cyber object that a configuration baseline applies to."@en ;
+	rdfs:range core:UcoObject ;
+	.
+
+configuration:comparisonOperator
+	a owl:DatatypeProperty ;
+	rdfs:label "comparisonOperator"@en ;
+	rdfs:comment "How an observed item value is compared with the expected value."@en ;
+	rdfs:range xsd:string ;
 	.
 
 configuration:configurationEntry
@@ -166,6 +279,20 @@ configuration:dependencyType
 	rdfs:subPropertyOf core:informalType ;
 	rdfs:label "dependencyType"@en ;
 	rdfs:comment "The type of a tool or other software dependency."@en ;
+	rdfs:range xsd:string ;
+	.
+
+configuration:expectation
+	a owl:ObjectProperty ;
+	rdfs:label "expectation"@en ;
+	rdfs:comment "An expected setting of a configuration baseline."@en ;
+	rdfs:range configuration:ConfigurationExpectation ;
+	.
+
+configuration:expectedValue
+	a owl:DatatypeProperty ;
+	rdfs:label "expectedValue"@en ;
+	rdfs:comment "The value an observed item value is compared with."@en ;
 	rdfs:range xsd:string ;
 	.
 

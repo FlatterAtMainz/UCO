@@ -189,6 +189,23 @@ def test_alternate_data_stream_PASS_validation() -> None:
       }
     )
 
+def test_configuration_expectation_PASS_validation() -> None:
+    confirm_validation_results(
+      "configuration_expectation_PASS_validation.ttl",
+      True
+    )
+
+def test_configuration_expectation_XFAIL_validation() -> None:
+    confirm_validation_results(
+      "configuration_expectation_XFAIL_validation.ttl",
+      False,
+      expected_focus_node_severities={
+        ("http://example.org/kb/configurationexpectation-dca27b3e-6f54-5652-83bd-90a042b5c642", str(NS_SH.Violation)),
+        ("http://example.org/kb/configurationexpectation-99c18d27-b0e3-5d6c-9bc9-9b78fc64f265", str(NS_SH.Violation)),
+        ("http://example.org/kb/configurationexpectation-3b7d250b-8d49-586f-aed8-38ee31415a56", str(NS_SH.Violation)),
+      }
+    )
+
 def test_configuration_setting_PASS_validation() -> None:
     g = load_validation_graph("configuration_setting_PASS_validation.ttl", True)
     assert isinstance(g, rdflib.Graph)

@@ -28,6 +28,8 @@ all: \
   alternate_data_stream_PASS_validation.ttl \
   co_PASS_validation.ttl \
   co_XFAIL_validation.ttl \
+  configuration_expectation_PASS_validation.ttl \
+  configuration_expectation_XFAIL_validation.ttl \
   configuration_setting_PASS_validation.ttl \
   configuration_setting_XFAIL_validation.ttl \
   database_records_PASS_validation.ttl \
@@ -120,6 +122,8 @@ check: \
   check-technique \
   co_PASS_validation.ttl \
   co_XFAIL_validation.ttl \
+  configuration_expectation_PASS_validation.ttl \
+  configuration_expectation_XFAIL_validation.ttl \
   configuration_setting_PASS_validation.ttl \
   configuration_setting_XFAIL_validation.ttl \
   database_records_PASS_validation.ttl \
